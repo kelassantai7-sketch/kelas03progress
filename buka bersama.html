@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buka Bersama Ramadhan - Kelas 03 PGSD</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Layers -->
+    <div class="bg-layer bg-layer-1"></div>
+    <div class="bg-layer bg-layer-2"></div>
+    <div class="bg-layer bg-layer-3"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">Kelas 03 PGSD</a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="Profil Kelas.html">Profil Kelas</a></li>
+            <li><a href="Acara kelas.html" class="active">Acara Kelas</a></li>
+            <li><a href="Kontak.html">Kontak</a></li>
+        </ul>
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+        </button>
+    </nav>
+
+    <!-- Detail Content Section -->
+    <section class="page-content">
+        <div class="detail-container">
+            <!-- Large Image -->
+            <div class="detail-image">
+                <i class="fas fa-utensils" style="font-size: 6rem; color: var(--accent-cyan, #06b6d4);"></i>
+            </div>
+
+            <!-- Content Card -->
+            <div class="detail-content">
+                <h1>Buka Bersama Ramadhan</h1>
+                
+                <div class="detail-meta">
+                    <div class="detail-meta-item">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>25 Maret 2026</span>
+                    </div>
+                    <div class="detail-meta-item">
+                        <i class="fas fa-clock"></i>
+                        <span>17:30 - 19:30 WIB</span>
+                    </div>
+                    <div class="detail-meta-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Ruang Kelas & Kantin Kampus</span>
+                    </div>
+                </div>
+
+                <p>
+                    <strong>Assalamu'alaikum Wr. Wb.</strong>
+                </p>
+                
+                <p>
+                    Bulan suci Ramadhan selalu menjadi momen istimewa bagi kita semua. Di tengah kesibukan kuliah, Kelas 03 PGSD menyempatkan diri untuk berkumpul dan berbuka puasa bersama. Momen yang penuh berkah ini selalu kita nantikan setiap tahunnya.
+                </p>
+
+                <p>
+                    Kegiatan buka bersama ini bukan hanya sekadar acara makan bersama, tapi juga menjadi momen untuk saling berbagi cerita pengalaman selama menjalani ibadah puasa. Tawa dan canda ringan mengisi suasana, menciptakan kenangan indah yang tak terlupakan.
+                </p>
+
+                <p>
+                    Menu berbuka yang disajikan pun beragam, dari kolak, kurma, aneka gorengan, hingga hidangan berat favorit semua orang. Kegiatan ini juga menjadi ajang silaturahmi yang mempererat tali persaudaraan antar anggota kelas, menguatkan ikatan kebersamaan kita.
+                </p>
+
+                <p>
+                    Sebelum berbuka, kita juga meluangkan waktu untuk berdoa bersama, memohon ampunan dan keberkahan dari Allah SWT. Semoga kegiatan ini menjadi amal jariyah bagi kita semua.
+                </p>
+
+                <p>
+                    <strong>Dokumentasi</strong><br>
+                    Foto-foto berkesan dari acara buka bersama ini sedang dalam proses persetujuan untuk diupload. Ditunggu ya!
+                </p>
+
+                <!-- Back Button -->
+                <a href="Acara kelas.html" class="back-btn">
+                    <i class="fas fa-arrow-left"></i>
+                    Kembali ke Acara Kelas
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <h2 class="footer-title">Kelas 03 – Pendidikan Guru Sekolah Dasar</h2>
+            <p class="footer-tagline">"Cerita Kita, Tersimpan Selamanya"</p>
+            <p class="footer-username">@kelassantai</p>
+            
+            <div class="footer-divider"></div>
+            
+            <p class="footer-bottom">
+                Made with <i class="fas fa-heart"></i> by Kelas 03 PGSD
+            </p>
+        </div>
+    </footer>
+
+    <!-- Modal Popup -->
+    <div class="modal-overlay" id="uploadModal">
+        <div class="modal-content">
+            <div class="modal-icon">⏳</div>
+            <h3>Menunggu Persetujuan Upload</h3>
+            <p>Dokumentasi kegiatan ini masih dalam proses persetujuan untuk diupload. Silakan tunggu kabar selanjutnya ya!</p>
+            <button class="modal-close" id="closeModal">Mengerti</button>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const icon = mobileMenuBtn.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                const icon = mobileMenuBtn.querySelector('i');
+                icon.classList.add('fa-bars');
+                icon.classList.remove('fa-times');
+            });
+        });
+
+        // Modal Popup Logic
+        const modal = document.getElementById('uploadModal');
+        const closeModalBtn = document.getElementById('closeModal');
+
+        // Show modal on page load
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                modal.classList.add('active');
+            }, 500);
+        });
+
+        // Close modal and redirect back to Acara Kelas
+        closeModalBtn.addEventListener('click', () => {
+            window.location.href = 'Acara kelas.html';
+        });
+
+        // Close modal and redirect when clicking outside
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                window.location.href = 'Acara kelas.html';
+            }
+        });
+    </script>
+</body>
+</html>
